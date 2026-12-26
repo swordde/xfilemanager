@@ -12,11 +12,13 @@ static Window win;
 static XSetWindowAttributes *et;
 GC gc;
 KeySym key;
+XGCValues value;
 
 void initx();	
 void closex();
 void drawx();
 void cleaner();
+void drawrect();
 char text[288]; 
 char searchbuf[30];
 int n=0;
@@ -33,7 +35,7 @@ typedef struct{
 position window		=	{.x=500,.y=500};
 position welcome	= 	{.x=100,.y=100};
 position search		=	{.x=200,.y=200};
-position notify 	=	{.x=459,.y=50};
+position notify 	=	{.x=159,.y=50};
 int main(){
 
 	initx();
@@ -61,7 +63,6 @@ while(1){
 		}
 		if(text[0]!='\0' && text[0]!= '\b'){
 			searchbuf[n]=text[0];
-
 			XDrawString(d,win,gc,search.x,search.y,searchbuf,strlen(searchbuf));
 			n++;
 			if(search.x>=window.x){	
@@ -75,8 +76,8 @@ while(1){
 			// text[0] = 'b';
 			printf("%d",n);
 			if(n<=0){
-			XSetBackground(d,gc,BlackPixel(d,src));
-			XDrawRectangle(d, w, gc, notify.x, notify.y, 100, 100);		
+			drawrect();
+			XSetForeground(d,gc,BlackPixel(d,src));
 			XFillRectangle(d,w,gc,notify.x,notify.y,100,100);
 			XDrawString(d,win,gc,notify.x,notify.y,warning1,strlen(warning1));
 			XFlush(d);
@@ -112,20 +113,20 @@ void initx(){
 	// printf("%d", src);
 	w = DefaultRootWindow(d);
 	// printf("%p",&gc);
-	win = XCreateSimpleWindow(d,w,500,500,500,500,10,BlackPixel(d,src),WhitePixel(d,src));
+	win = XCreateSimpleWindow(d,w,500,500,500,500,10,BlackPixel(d,src), 0xFFFF00);
 	XSelectInput(d,win,ExposureMask | ButtonPressMask | KeyPressMask);
 	gc = DefaultGC(d,src);	
+	printf("GC inside initx:%p\n",gc);
 
-	XSetForeground(d,gc,0x00000000);
-	// XClearWindow(d,win);
+	XClearWindow(d,win);
 	XMapWindow(d,win);
 }
 void drawx(){
+	XSync(d,False);
 	XClearWindow(d,win);
+	value.foreground = 0xFF0000;
 	XDrawString(d,win,gc,welcome.x,welcome.y,welcometext,strlen(welcometext));
 
-	XSetForeground(d,gc,BlackPixel(d,src));
-	XFillRectangle(d,w,gc,notify.x,notify.y,100,100);
 	XSync(d,False);
 }
 void closex(){
@@ -141,7 +142,14 @@ void cleaner(){
 	drawx();
 	// search.x-=1;
 	// search.y-=1; you stupid why are you trying to change the height.!!
-
-
-
+}
+void drawrect(){
+	
+	printf("GC inside drawrect:%p\n",gc);
+	XSetForeground(d,gc,0xFFFF00);
+	printf("%d",XSetForeground(d,gc,0xFF0F00));
+	XDrawRectangle(d, win, gc, notify.x-10, notify.y-10, 100, 20);		
+	XFillRectangle(d,win,gc,notify.x-10,notify.y-10,100,20);
+	XSync(d,False);
+	XSynchronize(d,False);
 }
