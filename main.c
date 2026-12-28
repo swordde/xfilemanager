@@ -9,7 +9,9 @@ Display *d;
 static int src;
 static Window w;
 static Window win;
-static XSetWindowAttributes *et;
+static XWindowAttributes wa;//give the current windows attributes like height width.etc
+// static Screen sc;//not required for now;
+// XWindowChanges ch;//not required for now;
 GC gc;
 KeySym key;
 XGCValues value;
@@ -20,7 +22,7 @@ void drawx();
 void cleaner();
 void drawrect();
 char text[288]; 
-char searchbuf[30];
+char searchbuf[255];
 
 int n=0;
 char welcometext[]="Search";
@@ -48,6 +50,7 @@ position notify 	=	{.x=459		,.y=50};
 
 size searchbox 		=	{.w=1727 ,.h=37}; 
 int main(){
+	
 
 	initx();
 
@@ -56,8 +59,14 @@ int main(){
 	//
 	// if(XDrawString(d, win, gc, 10, 100, text,strlen(text)-1)){	
 	// 	printf("text drawn!!");
+	// printf("%ld",win);
 	// }
 while(1){
+	// int H = XDisplayHeight(d,win);//not what i idented..
+	XGetWindowAttributes(d,win,&wa);
+	printf("height:%d\n",wa.height);
+	printf("width:%d\n",wa.width);
+	// printf("%d\n",ch.height);
 	XEvent x;
 	// printf("%c",text[0]);
 	
@@ -131,7 +140,7 @@ void initx(){
 	XSelectInput(d,win,ExposureMask | ButtonPressMask | KeyPressMask);
 	gc = DefaultGC(d,src);	
 	// printf("GC inside initx:%p\n",gc);
-
+	XSync(d,False);
 	XClearWindow(d,win);
 	XMapWindow(d,win);
 }

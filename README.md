@@ -11,7 +11,7 @@ Here the colors  iam using are:
     makeadesign                     :   made a prototype and implemented it as mentioned above the both background and searchboxcolor are changed accordingly;
     searchbar                       :   both typing and backspace works caped at 30 charectors;
     warningscreen                   :   made one that says "stupid" when the user presed backspace on an empty searchbar;
-    dynamicappearanceofsearchtext   :   yet to work;
+    dynamicappearanceofsearchtext   :   managed to get the current width and height of the screen;
     searchresult                    :   yet to work;
     accessingthedirectory           :   yet to work; 
     placementoffilesanddirectory    :   yet to work; 
