@@ -22,5 +22,5 @@ Here the colors  iam using are:
                 roundingthecornersofsearchbox       :   yet to work;
                 makingthesearchbarlocalytransparent :   yet to work;
 
-    
+Designed by @swordde
 <img width="666" height="428" alt="image" src="https://github.com/user-attachments/assets/8842b7e8-0d3f-41ec-ae2a-4a117891db40" />
