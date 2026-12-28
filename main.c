@@ -21,8 +21,9 @@ void cleaner();
 void drawrect();
 char text[288]; 
 char searchbuf[30];
+
 int n=0;
-char welcometext[]="Welcome to xfilemanger";
+char welcometext[]="Search";
 char warning1[]="stupid!!";
 
 
@@ -31,11 +32,21 @@ typedef struct{
 	int x ;
 	int y ;
 }position;
+typedef struct{
+	int h ;
+	int w ;
+}size;
 
-position window		=	{.x=500,.y=500};
-position welcome	= 	{.x=100,.y=100};
-position search		=	{.x=200,.y=200};
-position notify 	=	{.x=159,.y=50};
+int BackgroundColor 	= 	0x92097D;
+int SearchBoxBackground = 	0xbd3dde;
+
+position window		=	{.x=500		,.y=500};
+position welcome	= 	{.x=922		,.y=149};
+position search		=	{.x=92		,.y=119};
+position searchtextposition= 	{.x=92		,.y=149};
+position notify 	=	{.x=459		,.y=50};
+
+size searchbox 		=	{.w=1727 ,.h=37}; 
 int main(){
 
 	initx();
@@ -63,7 +74,7 @@ while(1){
 		}
 		if(text[0]!='\0' && text[0]!= '\b'){
 			searchbuf[n]=text[0];
-			XDrawString(d,win,gc,search.x,search.y,searchbuf,strlen(searchbuf));
+			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 			n++;
 			if(search.x>=window.x){	
 			// search.x=200;
@@ -74,7 +85,7 @@ while(1){
 			}}
 		if(text[0]=='\b'){
 			// text[0] = 'b';
-			printf("%d",n);
+			// printf("%d\n",n);
 			if(n<=0){
 			drawrect();
 			XSetForeground(d,gc,BlackPixel(d,src));
@@ -83,9 +94,12 @@ while(1){
 			XFlush(d);
 			XSync(d,False);
 			}else{
-			searchbuf[n--]='\0';
+			// printf("removed char: %c\n",searchbuf[n-1]);
+			searchbuf[--n]='\0';
 			cleaner();
-			XDrawString(d,win,gc,search.x,search.y,searchbuf,strlen(searchbuf));
+			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
+			// printf("%s\n",searchbuf);
+			// printf("0th position:%c\n",searchbuf[0]);
 			// XDrawString(d,win,gc,search.x,search.y,&searchbuf[n],strlen(searchbuf));
 			}	
 			
@@ -113,20 +127,23 @@ void initx(){
 	// printf("%d", src);
 	w = DefaultRootWindow(d);
 	// printf("%p",&gc);
-	win = XCreateSimpleWindow(d,w,500,500,500,500,10,BlackPixel(d,src), 0xFFFF00);
+	win = XCreateSimpleWindow(d,w,500,500,500,500,10,BlackPixel(d,src),BackgroundColor);
 	XSelectInput(d,win,ExposureMask | ButtonPressMask | KeyPressMask);
 	gc = DefaultGC(d,src);	
-	printf("GC inside initx:%p\n",gc);
+	// printf("GC inside initx:%p\n",gc);
 
 	XClearWindow(d,win);
 	XMapWindow(d,win);
 }
 void drawx(){
-	XSync(d,False);
+	//XSync(d,False);//i dont know why i wrote this here my be amnesia!!!
 	XClearWindow(d,win);
-	value.foreground = 0xFF0000;
+	//value.foreground = 0xFF0000; //this is not working i guess
+	XSetForeground(d,gc,SearchBoxBackground);
+	XFillRectangle(d, win, gc, search.x, search.y, searchbox.w, searchbox.h);	
+	XSetForeground(d,gc,WhitePixel(d,src));
 	XDrawString(d,win,gc,welcome.x,welcome.y,welcometext,strlen(welcometext));
-
+	XSync(d,False);
 	XSync(d,False);
 }
 void closex(){
@@ -145,9 +162,9 @@ void cleaner(){
 }
 void drawrect(){
 	
-	printf("GC inside drawrect:%p\n",gc);
+	// printf("GC inside drawrect:%p\n",gc);
 	XSetForeground(d,gc,0xFFFF00);
-	printf("%d",XSetForeground(d,gc,0xFF0F00));
+	// printf("%d",XSetForeground(d,gc,0xFF0F00));
 	XDrawRectangle(d, win, gc, notify.x-10, notify.y-10, 100, 20);		
 	XFillRectangle(d,win,gc,notify.x-10,notify.y-10,100,20);
 	XSync(d,False);
