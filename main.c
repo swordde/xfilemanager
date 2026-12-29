@@ -62,11 +62,14 @@ int main(){
 	// printf("%ld",win);
 	// }
 while(1){
-	// int H = XDisplayHeight(d,win);//not what i idented..
+	// int H = XDisplayHeight(d,win);//not what i intented;
+	// printf("%d\n",ch.height);//this is also not what i inteded;
 	XGetWindowAttributes(d,win,&wa);
-	printf("height:%d\n",wa.height);
-	printf("width:%d\n",wa.width);
-	// printf("%d\n",ch.height);
+	int H = wa.height;
+	int W = wa.width;
+
+	printf("height:%d\n",H);
+	printf("width:%d\n",W);
 	XEvent x;
 	// printf("%c",text[0]);
 	
@@ -95,6 +98,7 @@ while(1){
 		if(text[0]=='\b'){
 			// text[0] = 'b';
 			// printf("%d\n",n);
+			text[0]='\0';
 			if(n<=0){
 			drawrect();
 			XSetForeground(d,gc,BlackPixel(d,src));
@@ -105,6 +109,7 @@ while(1){
 			}else{
 			// printf("removed char: %c\n",searchbuf[n-1]);
 			searchbuf[--n]='\0';
+			
 			cleaner();
 			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 			// printf("%s\n",searchbuf);
@@ -146,12 +151,13 @@ void initx(){
 }
 void drawx(){
 	//XSync(d,False);//i dont know why i wrote this here my be amnesia!!!
-	XClearWindow(d,win);
+	// XClearWindow(d,win);
 	//value.foreground = 0xFF0000; //this is not working i guess
 	XSetForeground(d,gc,SearchBoxBackground);
 	XFillRectangle(d, win, gc, search.x, search.y, searchbox.w, searchbox.h);	
 	XSetForeground(d,gc,WhitePixel(d,src));
 	XDrawString(d,win,gc,welcome.x,welcome.y,welcometext,strlen(welcometext));
+	XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 	XSync(d,False);
 	XSync(d,False);
 }

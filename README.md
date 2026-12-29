@@ -1,6 +1,13 @@
 # Xfilemanager 
     xfilemanager is going to be file manager,because i dont like the working of all the other file managers out there.. this is custom one for my use;
     using xlib;
+# Commands to build:
+    
+  ```bash
+  gcc main.c -lX11 -g -o main
+
+  ```  
+
 
 Here the colors  iam using are:
 
