@@ -19,10 +19,12 @@ XGCValues value;
 void initx();	
 void closex();
 void drawx();
-void cleaner();
+// void cleaner();
 void drawrect();
 char text[288]; 
-char searchbuf[255];
+// char searchbuf[255];
+int N=2;
+char searchbuf[2];
 
 int n=0;
 char welcometext[]="Search";
@@ -85,13 +87,25 @@ while(1){
 			closex();
 		}
 		if(text[0]!='\0' && text[0]!= '\b'){
+			printf("buf size:%zu",strlen(searchbuf));
+			printf("n=%d",n);
+			drawx();
+			if(n<=N){
 			searchbuf[n]=text[0];
 			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 			n++;
-			if(search.x>=window.x){	
-			// search.x=200;
-			search.y+=8;
-			}// }else{
+			}else{
+				XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
+				drawrect();
+				XSetForeground(d,gc,BlackPixel(d,src));
+				XFillRectangle(d,w,gc,notify.x,notify.y,100,100);
+				XDrawString(d,win,gc,notify.x,notify.y,warning1,strlen(warning1));
+
+			}
+			// if(search.x>=window.x){//old code;	
+			// // search.x=200;
+			// search.y+=8;
+			// }// }else{
 			// 	search.x+=8;
 			// }	
 			}}
@@ -109,8 +123,9 @@ while(1){
 			}else{
 			// printf("removed char: %c\n",searchbuf[n-1]);
 			searchbuf[--n]='\0';
-			
-			cleaner();
+			drawx();
+
+			// cleaner();
 			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 			// printf("%s\n",searchbuf);
 			// printf("0th position:%c\n",searchbuf[0]);
@@ -151,7 +166,7 @@ void initx(){
 }
 void drawx(){
 	//XSync(d,False);//i dont know why i wrote this here my be amnesia!!!
-	// XClearWindow(d,win);
+	XClearWindow(d,win);
 	//value.foreground = 0xFF0000; //this is not working i guess
 	XSetForeground(d,gc,SearchBoxBackground);
 	XFillRectangle(d, win, gc, search.x, search.y, searchbox.w, searchbox.h);	
@@ -168,13 +183,13 @@ void closex(){
 	XCloseDisplay(d);
 	exit(0);
 
-}
-void cleaner(){
-	
-	drawx();
-	// search.x-=1;
-	// search.y-=1; you stupid why are you trying to change the height.!!
-}
+ }
+// void cleaner(){
+//
+// 	drawx();
+// 	// search.x-=1;
+// 	// search.y-=1; you stupid why are you trying to change the height.!!
+// }
 void drawrect(){
 	
 	// printf("GC inside drawrect:%p\n",gc);
