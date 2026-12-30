@@ -4,6 +4,8 @@
 #include<X11/Xutil.h>
 #include<unistd.h>	
 #include<stdlib.h>
+#include <sys/types.h>
+#include <dirent.h>
 
 Display *d;
 static int src;
@@ -12,6 +14,7 @@ static Window win;
 static XWindowAttributes wa;//give the current windows attributes like height width.etc
 // static Screen sc;//not required for now;
 // XWindowChanges ch;//not required for now;
+DIR *opendir(const char *dirname);
 GC gc;
 KeySym key;
 XGCValues value;
@@ -21,10 +24,11 @@ void closex();
 void drawx();
 // void cleaner();
 void drawrect();
-char text[288]; 
+void getdir();
+char text[0]; 
 // char searchbuf[255];
-int N=2;
-char searchbuf[2];
+int N=255;
+char searchbuf[255];
 
 int n=0;
 char welcometext[]="Search";
@@ -45,7 +49,7 @@ int BackgroundColor 	= 	0x92097D;
 int SearchBoxBackground = 	0xbd3dde;
 
 position window		=	{.x=500		,.y=500};
-position welcome	= 	{.x=922		,.y=149};
+position welcome	= 	{.x=922/2	,.y=149};
 position search		=	{.x=92		,.y=119};
 position searchtextposition= 	{.x=92		,.y=149};
 position notify 	=	{.x=459		,.y=50};
@@ -66,12 +70,16 @@ int main(){
 while(1){
 	// int H = XDisplayHeight(d,win);//not what i intented;
 	// printf("%d\n",ch.height);//this is also not what i inteded;
+	
 	XGetWindowAttributes(d,win,&wa);
 	int H = wa.height;
 	int W = wa.width;
+	position window		=	{.x=500		,.y=500};
+	position welcome	= 	{.x=(W/2)-3,.y=149};
+	
+	if(searchbuf[0]=='\0')	
 
-	printf("height:%d\n",H);
-	printf("width:%d\n",W);
+		XDrawString(d,win,gc,welcome.x,welcome.y,welcometext,strlen(welcometext));
 	XEvent x;
 	// printf("%c",text[0]);
 	
@@ -87,8 +95,8 @@ while(1){
 			closex();
 		}
 		if(text[0]!='\0' && text[0]!= '\b'){
-			printf("buf size:%zu",strlen(searchbuf));
-			printf("n=%d",n);
+			// printf("buf size:%zu",strlen(searchbuf));
+			// printf("n=%d",n);
 			drawx();
 			if(n<=N){
 			searchbuf[n]=text[0];
@@ -168,10 +176,30 @@ void drawx(){
 	//XSync(d,False);//i dont know why i wrote this here my be amnesia!!!
 	XClearWindow(d,win);
 	//value.foreground = 0xFF0000; //this is not working i guess
+	
+	XGetWindowAttributes(d,win,&wa);
+	int H = wa.height;
+	int W = wa.width;
+	position window		=	{.x=500		,.y=500};
+	position welcome	= 	{.x=(W/2)-3,.y=149};
+	position search		=	{.x=(W/20),.y=119};
+	position searchtextposition= 	{.x=92		,.y=149};
+	position notify 	=	{.x=459		,.y=50};
+
+	size searchbox 		=	{.w=W-(W/10),.h=37}; 
+
+
+	// printf("height:%d\n",H);
+	// printf("width:%d\n",W);
+	// printf("welcome prints at:%d and %d\n",welcome.x,welcome.y);
+	// printf("searchbox starts at:%d and %d\n",search.x,search.y);
+	// printf("searchbox is of the size:%d and %d\n",searchbox.w,searchbox.h);
 	XSetForeground(d,gc,SearchBoxBackground);
 	XFillRectangle(d, win, gc, search.x, search.y, searchbox.w, searchbox.h);	
 	XSetForeground(d,gc,WhitePixel(d,src));
-	XDrawString(d,win,gc,welcome.x,welcome.y,welcometext,strlen(welcometext));
+	// printf("%c\n",searchbuf[0]);
+
+
 	XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 	XSync(d,False);
 	XSync(d,False);
@@ -199,4 +227,11 @@ void drawrect(){
 	XFillRectangle(d,win,gc,notify.x-10,notify.y-10,100,20);
 	XSync(d,False);
 	XSynchronize(d,False);
+}
+
+
+void getdir(){
+	DIR *opendir(const char *dirname);
+	struct dirent *readdir(DIR *dirp);
+int readdir_r(DIR *dirp, struct dirent *entry, struct dirent **result);
 }
