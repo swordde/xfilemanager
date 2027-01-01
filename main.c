@@ -7,6 +7,7 @@
 #include <sys/types.h>
 #include <dirent.h>
 
+//xlib things;
 Display *d;
 static int src;
 static Window w;
@@ -18,46 +19,68 @@ DIR *opendir(const char *dirname);
 GC gc;
 KeySym key;
 XGCValues value;
+//Enums;
+typedef enum{
+	texttype,
+	warningtype,
+}textformate;
 
-void initx();	
-void closex();
-void drawx();
-// void cleaner();
-void drawrect();
-void getdir();
+//varibales
+int  BackgroundColor 		= 	0x92097D;
+int  SearchBoxBackground 	= 	0xbd3dde;
+
 char text[0]; 
 // char searchbuf[255];
-int N=255;
+int  n	=0;
+int  N	=255;
 char searchbuf[255];
-
-int n=0;
-char welcometext[]="Search";
-char warning1[]="stupid!!";
+char welcometext[]		=	"Search";
+char warning1[]			=	"stupid!!";
 
 
 
+
+//struct declaration;
+//positions;
 typedef struct{
 	int x ;
 	int y ;
 }position;
+//size;
 typedef struct{
 	int h ;
 	int w ;
 }size;
+//filesturcture;
+typedef struct{
+	char name;
+	uint size;	
+}file;
 
-int BackgroundColor 	= 	0x92097D;
-int SearchBoxBackground = 	0xbd3dde;
-
+//struct initialisation;
+//positions;
 position window		=	{.x=500		,.y=500};
 position welcome	= 	{.x=922/2	,.y=149};
 position search		=	{.x=92		,.y=119};
 position searchtextposition= 	{.x=92		,.y=149};
 position notify 	=	{.x=459		,.y=50};
 
-size searchbox 		=	{.w=1727 ,.h=37}; 
+//sizes;
+size searchbox 		=	{.w=1727 	,.h=37};
+size notifybox 		= 	{.w =100    	,.h=20};	
+
+//functions;
+void initx();	
+void closex();
+void drawx();
+// void cleaner();
+void drawrect(position p,size s,int color);
+void printtext(char *text,position p,int color,textformate t);
+void getdir();
+
 int main(){
 	
-
+getdir();
 	initx();
 
 			
@@ -78,8 +101,7 @@ while(1){
 	position welcome	= 	{.x=(W/2)-3,.y=149};
 	
 	if(searchbuf[0]=='\0')	
-
-		XDrawString(d,win,gc,welcome.x,welcome.y,welcometext,strlen(welcometext));
+		printtext(welcometext,welcome,0xFFFFFF,texttype);
 	XEvent x;
 	// printf("%c",text[0]);
 	
@@ -100,14 +122,12 @@ while(1){
 			drawx();
 			if(n<=N){
 			searchbuf[n]=text[0];
-			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
+			printtext(searchbuf,searchtextposition,0xFFFFFF,texttype);
 			n++;
 			}else{
-				XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
-				drawrect();
-				XSetForeground(d,gc,BlackPixel(d,src));
-				XFillRectangle(d,w,gc,notify.x,notify.y,100,100);
-				XDrawString(d,win,gc,notify.x,notify.y,warning1,strlen(warning1));
+				printtext(searchbuf,searchtextposition,0xFFFFFF,texttype);
+				drawrect(notify,notifybox,0Xde3d6d);
+				printtext(warning1,notify,0xFFFFFF,warningtype);
 
 			}
 			// if(search.x>=window.x){//old code;	
@@ -122,19 +142,16 @@ while(1){
 			// printf("%d\n",n);
 			text[0]='\0';
 			if(n<=0){
-			drawrect();
-			XSetForeground(d,gc,BlackPixel(d,src));
-			XFillRectangle(d,w,gc,notify.x,notify.y,100,100);
-			XDrawString(d,win,gc,notify.x,notify.y,warning1,strlen(warning1));
-			XFlush(d);
-			XSync(d,False);
+			drawrect(notify,notifybox,0xde3d6d);
+			printtext(warning1,notify,0xFFFFFF,warningtype);	
+			// XFlush(d);
+			// XSync(d,False);
 			}else{
 			// printf("removed char: %c\n",searchbuf[n-1]);
 			searchbuf[--n]='\0';
 			drawx();
 
 			// cleaner();
-			XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
 			// printf("%s\n",searchbuf);
 			// printf("0th position:%c\n",searchbuf[0]);
 			// XDrawString(d,win,gc,search.x,search.y,&searchbuf[n],strlen(searchbuf));
@@ -182,8 +199,8 @@ void drawx(){
 	int W = wa.width;
 	position window		=	{.x=500		,.y=500};
 	position welcome	= 	{.x=(W/2)-3,.y=149};
-	position search		=	{.x=(W/20),.y=119};
-	position searchtextposition= 	{.x=92		,.y=149};
+	search.x=(W/20);search.y=119;
+	 searchtextposition.x=search.x+10;searchtextposition.y=149;
 	position notify 	=	{.x=459		,.y=50};
 
 	size searchbox 		=	{.w=W-(W/10),.h=37}; 
@@ -194,13 +211,13 @@ void drawx(){
 	// printf("welcome prints at:%d and %d\n",welcome.x,welcome.y);
 	// printf("searchbox starts at:%d and %d\n",search.x,search.y);
 	// printf("searchbox is of the size:%d and %d\n",searchbox.w,searchbox.h);
-	XSetForeground(d,gc,SearchBoxBackground);
+	drawrect(search,searchbox,SearchBoxBackground);
 	XFillRectangle(d, win, gc, search.x, search.y, searchbox.w, searchbox.h);	
 	XSetForeground(d,gc,WhitePixel(d,src));
 	// printf("%c\n",searchbuf[0]);
 
 
-	XDrawString(d,win,gc,searchtextposition.x,searchtextposition.y,searchbuf,strlen(searchbuf));
+	printtext(searchbuf,searchtextposition,0xFFFFFF,texttype);	
 	XSync(d,False);
 	XSync(d,False);
 }
@@ -218,20 +235,44 @@ void closex(){
 // 	// search.x-=1;
 // 	// search.y-=1; you stupid why are you trying to change the height.!!
 // }
-void drawrect(){
+void drawrect(position p,size s,int color){
 	
 	// printf("GC inside drawrect:%p\n",gc);
-	XSetForeground(d,gc,0xFFFF00);
+	XSetForeground(d,gc,color);
 	// printf("%d",XSetForeground(d,gc,0xFF0F00));
-	XDrawRectangle(d, win, gc, notify.x-10, notify.y-10, 100, 20);		
-	XFillRectangle(d,win,gc,notify.x-10,notify.y-10,100,20);
+	XDrawRectangle(d, win, gc, p.x, p.y, s.w, s.h);		
+	XFillRectangle(d,win,gc,p.x,p.y,s.w,s.h);
 	XSync(d,False);
 	XSynchronize(d,False);
+}
+void printtext(char *text,position p,int color,textformate t){ 
+	// printf("%d",t);
+
+	switch(t){
+	case texttype:
+
+	XSetForeground(d,gc,color);
+	XDrawString(d,win,gc,p.x,p.y,text,strlen(text));
+	XSync(d,False);
+	break;
+
+	case warningtype: 
+
+	XSetForeground(d,gc,color);
+	XDrawString(d,win,gc,p.x+10,p.y+10,text,strlen(text));
+	XSync(d,False);
+	break;
+	
+	}
 }
 
 
 void getdir(){
-	DIR *opendir(const char *dirname);
-	struct dirent *readdir(DIR *dirp);
-int readdir_r(DIR *dirp, struct dirent *entry, struct dirent **result);
+	char* dir;
+	dir = ".";
+	struct dirent *fs;
+	DIR *d;
+	d = opendir(dir);
+	while((fs = readdir(d))!=NULL)
+	printf("%s",fs->d_name);
 }

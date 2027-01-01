@@ -15,11 +15,15 @@ Here the colors  iam using are:
                     SearchBoxBackground     :   0xbd3dde; 
 # TODO
     
-    makeadesign (done)                      :   made a prototype and implemented it as mentioned above the both background and searchboxcolor are changed accordingly;
-    searchbar  (done)                       :   both typing and backspace works caped at 255 charectors;
-    warningscreen (done)                    :   made one that says "stupid" when the user presed backspace on an empty searchbar;
-    dynamicappearanceofsearchtext (done)    :   managed to get the current width and height of the screen;managed to make a responsive search bar and also the "Search" text appear responsive of the window size also;
-    searchbarvanish (done)                  :   when typed on the searchbar the "Search" should disappear;
+    makeadesign (done)                      :   made a prototype and implemented it as mentioned above the both background and searchboxcolor are change
+                                                accordingly;(12/26)
+    searchbar  (done)                       :   both typing and backspace works caped at 255 charectors;(12/26)
+    warningscreen (done)                    :   made one that says "stupid" when the user presed backspace on an empty searchbar;(12/26)
+    dynamicappearanceofsearchtext (done)    :   managed to get the current width and height of the screen;(12/26)
+                                                managed to make a responsive search bar and also the "Search" text appear responsive of the window size 
+                                                also;(12/26)
+    searchbarvanish (done)                  :   when typed on the searchbar the "Search" should disappear;(12/26)
+    writereuseblefunction(wrapers)(partial) :   managed to write functions like drawrect and printtext;so that i can reuse them whereever i want;(1/1/27)
     searchresult                            :   yet to work;
     accessingthedirectory                   :   yet to work; 
     placementoffilesanddirectory            :   yet to work; 
@@ -29,6 +33,7 @@ Here the colors  iam using are:
                     
         roundingthecornersofsearchbox       :   yet to work;
         makingthesearchbarlocalytransparent :   yet to work;
+        puttinggradientonthebackground      :   yet to work;
 
 Designed by @swordde
 <img width="666" height="428" alt="image" src="https://github.com/user-attachments/assets/8842b7e8-0d3f-41ec-ae2a-4a117891db40" />
